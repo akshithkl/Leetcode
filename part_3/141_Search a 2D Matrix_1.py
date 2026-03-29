@@ -28,3 +28,13 @@ matrix = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]]
 target = 3
 s = Solution()
 print(s.searchMatrix(matrix, target))
+
+# | Aspect               | Value                                      |
+# | -------------------- | ------------------------------------------ |
+# | **Problem Type**     | Search Problem                             |
+# | **Array Type**       | 2D Matrix (Sorted)                        |
+# | **Algorithm**        | Binary Search                              |
+# | **Approach**         | Treat 2D matrix as 1D array for binary search |
+# | **Technique**        | Index Mapping (2D to 1D)                   |
+# | **Time Complexity**  | O(log(m*n)) => O(log m + log n)           |
+# | **Space Complexity** | O(1)                                       |
