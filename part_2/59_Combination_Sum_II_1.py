@@ -1,24 +1,27 @@
 class Solution:
     def combinationSum2(self, candidates, target):
+        res = []
+        path = []
         candidates.sort()
 
-        res = []
-        def backtrack(cur, pos, target):
-            if target == 0:
-                res.append(cur.copy())
-            if target <= 0:
+        def dfs(i):
+            if sum(path) > target:
+                return
+            if sum(path) == target:
+                res.append(path.copy())
                 return
             
-            prev = -1
-            for i in range(pos, len(candidates)):
-                if candidates[i] == prev:
+            for j in range(i, len(candidates)):
+                if  i < j and candidates[j-1] == candidates[j]:
                     continue
-                cur.append(candidates[i])
-                backtrack(cur, i+1, target - candidates[i])
-                cur.pop()
-                prev = candidates[i]
+                    
+                path.append(candidates[j])
+                dfs(j+1)
+
+                path.pop()
+             
         
-        backtrack([], 0, target)
+        dfs(0)
         return res
 
 candidates = [10,1,2,7,6,1,5]

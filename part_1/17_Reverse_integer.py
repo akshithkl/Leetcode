@@ -24,3 +24,13 @@ class Solution:
 a = Solution()
 B = a.reverse(-123)
 print(B)
+
+# | Aspect               | Value                                   |
+# | -------------------- | --------------------------------------- |
+# | **Problem Type**     | Math                                    |
+# | **Input Type**       | Integer                                 |
+# | **Algorithm**        | String Manipulation                     |
+# | **Approach**         | Reverse String                          |
+# | **Technique**        | Sign Handling, Overflow Check           |
+# | **Time Complexity**  | `O(n)`                                  |
+# | **Space Complexity** | `O(n)`                                  |

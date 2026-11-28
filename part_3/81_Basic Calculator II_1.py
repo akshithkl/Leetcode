@@ -22,7 +22,7 @@ class Solution:
 
         return sum(stack)
 
-s = "3+2*2"
+s = "4-3+2*2"
 a = Solution()
 print(a.calculate(s))
 

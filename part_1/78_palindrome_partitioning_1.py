@@ -1,5 +1,5 @@
 # Dfs Backtracking
-class Solution(object):
+class Solution:
     def partition(self, s):
     
         res = []
@@ -11,6 +11,7 @@ class Solution(object):
                
                 # res.append(part[:])
                 return
+            
             for j in range(i, len(s)):
                 if self.isPalindrome(s, i, j):
                     part.append(s[i:j+1])

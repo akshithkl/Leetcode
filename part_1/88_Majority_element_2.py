@@ -4,7 +4,11 @@ class Solution(object):
         majority_count = len(nums) // 2
 
         for n in nums:
-            freq[n] = freq.get(n, 0) + 1
+            if n in freq:
+                freq[n] += 1
+            else:
+                freq[n] = 1
+                
             if freq[n] > majority_count:
                 return n
 

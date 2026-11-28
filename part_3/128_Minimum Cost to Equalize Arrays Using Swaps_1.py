@@ -31,6 +31,10 @@ class Solution:
 
 nums1 = [3,4,3,4,4,4]
 nums2 = [40,30,40,30,40,40]
+# nums1 = [1,2,2]
+# nums2 = [2,1,1]
+# nums1 = [10,20]
+# nums2 = [20,10]
 obj = Solution()
 print(obj.minCost(nums1, nums2))  
 

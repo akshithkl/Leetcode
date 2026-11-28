@@ -12,11 +12,13 @@ class Solution:
             res = True
             if grid1[r][c] == 0:
                 res =  False
+                
             
             res = dfs(r - 1, c) and res
             res = dfs(r + 1, c) and res
             res = dfs(r, c - 1) and res
             res = dfs(r, c + 1) and res
+
             return res
         
         count = 0

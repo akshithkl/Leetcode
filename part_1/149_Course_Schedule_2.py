@@ -1,31 +1,43 @@
-from collections import deque, defaultdict
-
 class Solution:
     def canFinish(self, numCourses, prerequisites):
-        # Step 1: Build adjacency list & in-degree count
-        graph = defaultdict(list)
+
+        # Step 1: Build graph manually (dictionary)
+        graph = {}
+
         in_degree = [0] * numCourses
 
         for crs, pre in prerequisites:
-            graph[pre].append(crs)  # pre → crs
-            in_degree[crs] += 1     # count prerequisites
 
-        # Step 2: Add courses with 0 prerequisites to queue
-        queue = deque([i for i in range(numCourses) if in_degree[i] == 0])
+            if pre not in graph:
+                graph[pre] = []
 
-        visited = 0  # number of courses we can take
+            graph[pre].append(crs)
+            in_degree[crs] += 1
+
+        # Step 2: Manual queue (list)
+        queue = []
+
+        for i in range(numCourses):
+            if in_degree[i] == 0:
+                queue.append(i)
+
+        visited = 0
 
         # Step 3: BFS
         while queue:
-            course = queue.popleft()
+
+            course = queue.pop(0)   # simulate popleft()
             visited += 1
 
-            for next_course in graph[course]:
-                in_degree[next_course] -= 1
-                if in_degree[next_course] == 0:
-                    queue.append(next_course)
+            if course in graph:
 
-        # Step 4: If visited all courses → no cycle
+                for next_course in graph[course]:
+                    in_degree[next_course] -= 1
+
+                    if in_degree[next_course] == 0:
+                        queue.append(next_course)
+
+        # Step 4: Check if all courses processed
         return visited == numCourses
 
 
@@ -35,9 +47,9 @@ prerequisites = [[0, 1],[0, 2],[1, 3],[1, 4],[3, 4]]
 print(Solution().canFinish(numCourses, prerequisites))  # True
 
 # Cycle example
-numCourses = 3
-prerequisites = [[0, 1],[1, 2],[2, 0]]
-print(Solution().canFinish(numCourses, prerequisites))  # False
+# numCourses = 3
+# prerequisites = [[0, 1],[1, 2],[2, 0]]
+# print(Solution().canFinish(numCourses, prerequisites))  # False
 
 # | Aspect               | Value                                     |
 # | -------------------- | ----------------------------------------- |

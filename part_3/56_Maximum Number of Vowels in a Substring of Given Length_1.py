@@ -3,13 +3,13 @@ class Solution:
         vowels = set("aeiou")
 
         count = 0
-        max_count = 0
+        res = 0
 
         for i in range(k):
             if s[i] in vowels:
                 count += 1
 
-        max_count = count
+        res = count
 
         for i in range(k, len(s)):
             if s[i - k] in vowels:
@@ -18,9 +18,9 @@ class Solution:
             if s[i] in vowels:
                 count += 1
 
-            max_count = max(max_count, count)
+            res = max(res, count)
 
-        return max_count
+        return res
 
 # Example Usage
 s = "abciiidef"

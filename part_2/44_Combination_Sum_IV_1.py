@@ -1,18 +1,22 @@
 class Solution:
-    def combinationSum4(self, nums, target):
-        dp = {0 : 1}
+    def combinationSum4(self, nums, target: int) -> int:
+        dp = [0] * (target + 1)
 
-        for total in range(1, target + 1):
-            dp[total] = 0
-            for n in nums:
-                dp[total] += dp.get(total - n, 0)
+        dp[0] = 1
+
+        for i in range(1, target + 1):
+            for num in nums:
+                if i >= num:
+                    dp[i] += dp[i - num]
+
         return dp[target]
 
-nums =  [1, 2, 3]
+
+nums = [1, 2, 3]
 target = 4
 
 sol = Solution()
-print(sol.combinationSum4(nums, target))  # Output: 7
+print(sol.combinationSum4(nums, target))
 
 
 # | **Metric**           | **Value**                       |

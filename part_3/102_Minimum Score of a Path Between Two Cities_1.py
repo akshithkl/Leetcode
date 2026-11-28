@@ -16,6 +16,7 @@ class Solution:
 
         def dfs(city):
             nonlocal min_score
+
             visited.add(city)
             for nei, dist in graph[city]:
                 min_score = min(min_score, dist)

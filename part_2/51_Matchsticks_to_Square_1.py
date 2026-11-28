@@ -21,8 +21,8 @@ class Solution:
             return False
         return backtrack(0)
 
-# matchsticks = [1,1,2,2,2]
-matchsticks =[3, 3, 3, 3, 4]
+matchsticks = [1,1,2,2,2]
+# matchsticks =[3, 3, 3, 3, 4]
 
 print(Solution().makesquare(matchsticks))
 

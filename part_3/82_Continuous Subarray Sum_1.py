@@ -5,7 +5,10 @@ class Solution:
 
         for i, num in enumerate(nums):
             prefix_sum += num
-            remainder = prefix_sum % k if k != 0 else prefix_sum
+            if k != 0 :
+                remainder = prefix_sum % k 
+            else:
+                prefix_sum
 
             if remainder in remainder_map:
                 if i - remainder_map[remainder] >= 2:

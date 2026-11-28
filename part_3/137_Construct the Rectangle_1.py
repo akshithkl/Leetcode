@@ -16,7 +16,7 @@ class Solution:
         return [L, w]
 
 
-area = 4
+area = 11
 s = Solution()
 print(s.constructRectangle(area))
 

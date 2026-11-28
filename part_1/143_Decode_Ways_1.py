@@ -18,7 +18,7 @@ class Solution:
 
         return dfs(0)
 
-s = "123"
+s = "11106"
 print(Solution().numDecodings(s))
 
 

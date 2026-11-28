@@ -1,34 +1,24 @@
 class Solution(object):
     def maxProduct(self, nums):
        
-        res = max(nums)
-        curMin, curMax = 1, 1
+        max_prod = nums[0]
+        min_prod = nums[0]
+        result = nums[0]
 
-        for n in nums:
-            if n == 0:
-                curMin, curMax = 1, 1
-                continue
-            temp = curMax * n
-            curMax = max(n * curMax, n * curMin, n)
-            curMin = min(temp, n * curMin, n)
-            res = max(res, curMax)
-        return res
+        for i in range(1, len(nums)):
+            num = nums[i]
+
+            # Negative number can swap max and min
+            if num < 0:
+                max_prod, min_prod = min_prod, max_prod
+
+            max_prod = max(num, num * max_prod)
+            min_prod = min(num, num * min_prod)
+
+            result = max(result, max_prod)
+
+        return result
 
 nums = [2,3,-2,4]
 sol = Solution()
 print(sol.maxProduct(nums))
-
-nums = [-2,0,-1]
-sol = Solution()
-print(sol.maxProduct(nums))
-
-# Time Complexity: O(n) – Single pass through the array
-
-# Space Complexity: O(1) – Only constant extra variables used
-
-# | Feature            | Present in Your Code       |
-# | ------------------ | -------------------------- |
-# | Iterative solution | ✅ Yes                      |
-# | Builds from base   | ✅ Yes (`curMin`, `curMax`) |
-# | No recursion       | ✅ Yes                      |
-# | No memo/dictionary | ✅ Yes                      |

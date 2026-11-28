@@ -1,6 +1,7 @@
 class Solution:
     def capitalizeTitle(self, title: str) -> str:
         words = title.split()
+        # words = list(title)
         result = []
 
         for word in words:

@@ -14,9 +14,9 @@ class Solution:
         
         return dp[n]   
 
-n = 12
+n = 8
 print(Solution().numSquares(n))
-# Explanation: 12 = 4 + 4 + 4.
+# Explanation: 8 = 4 + 4.
 
 # | **Aspect**             | **Details**                                                        |
 # | ---------------------- | ------------------------------------------------------------------ |

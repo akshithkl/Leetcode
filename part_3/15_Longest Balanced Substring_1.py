@@ -22,8 +22,8 @@ class Solution:
         return ans
 
 
-# s = "abbac"
-s = "zzabccy"
+s = "abbac"
+# s = "zzabccy"
 sol = Solution()
 print(sol.longestBalanced(s))  # Output: 4 ("abba" or "bbac")
 

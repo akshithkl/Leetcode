@@ -28,3 +28,13 @@ class Solution:
 solution = Solution()
 result = solution.racecar(6)
 print(f"Minimum moves to reach target 6: {result}")
+
+# | Aspect               | Value                               |
+# | -------------------- | ----------------------------------- |
+# | **Problem Type**     | Shortest Path / BFS in State Space  |
+# | **State Representation** | (position, speed)                 |
+# | **Algorithm**        | Breadth-First Search (BFS)          |
+# | **Approach**         | Queue + Visited Set                 |
+# | **Technique**        | State Space Exploration             |
+# | **Time Complexity**  | **O(N^2)** (worst case)
+# | **Space Complexity** | **O(N^2)** (worst case)             |    

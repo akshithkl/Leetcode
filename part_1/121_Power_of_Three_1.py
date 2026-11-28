@@ -6,7 +6,7 @@ class Solution(object):
             n //= 3
         return n == 1
 
-n  = 27 
+n  = 27
 sol = Solution()
 print(sol.isPowerOfThree(n))
 

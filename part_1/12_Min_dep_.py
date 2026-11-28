@@ -27,7 +27,7 @@ class Solution:
     # Constructing a sample binary tree
     #      1
     #     / \
-    #    2   3
+    #    2   3      here the minimum depth is 2 (1 -> 3)
     #   /
     #  4
 root = TreeNode(1)

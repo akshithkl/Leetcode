@@ -16,17 +16,12 @@ sol = Solution()
 result = sol.pivotIndex(nums)
 print(result)
 
-nums = [1,2,3]
-sol = Solution()
-result = sol.pivotIndex(nums)
-print(result)
-
-nums = [2,1,-1]
-sol = Solution()
-result = sol.pivotIndex(nums)
-print(result)
-
-nums = [2]
-sol = Solution()
-result = sol.pivotIndex(nums)
-print(result)
+# | Aspect               | Value                                        |
+# | -------------------- | -------------------------------------------- |
+# | **Problem Type**     | Array, Prefix Sum                            |
+# | **Array Type**       | 1D Array                                     |
+# | **Algorithm**        | Prefix Sum                                   |
+# | **Approach**         | Compare Left Sum and Right Sum at each index |
+# | **Technique**        | Running Prefix Sum                           |
+# | **Time Complexity**  | O(n)                                         |
+# | **Space Complexity** | O(1)                                         |

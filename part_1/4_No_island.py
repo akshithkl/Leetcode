@@ -11,6 +11,7 @@ def num_islands(grid):
         mark_island(grid, i, j - 1, m, n)  # left
         mark_island(grid, i + 1, j, m, n)  # down
         mark_island(grid, i - 1, j, m, n)  # up
+    
 
     count = 0
     rows, cols = len(grid), len(grid[0])
@@ -35,6 +36,16 @@ grid = [
 result = num_islands(grid)
 print(result)  # Output should be 3
 
+
+# | Aspect               | Value                                         |
+# | -------------------- | --------------------------------------------- |
+# | **Problem Type**     | Graph Traversal Problem                       |
+# | **Array Type**       | 2D Matrix (Grid)                              |
+# | **Algorithm**        | Depth First Search (DFS)                      |
+# | **Approach**         | Flood Fill / Connected Components             |
+# | **Technique**        | Recursion + Backtracking (Mark Visited Cells) |
+# | **Time Complexity**  | **O(m × n)**                                  |
+# | **Space Complexity** | **O(m × n)** (worst case recursion stack)     |
 
 
 # ✅ Time Complexity: O(M × N)

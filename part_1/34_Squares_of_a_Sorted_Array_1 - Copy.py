@@ -5,3 +5,4 @@ class Solution:
 a = Solution()
 
 print(a.sortedSquares([-4,-1,0,3,10]))
+

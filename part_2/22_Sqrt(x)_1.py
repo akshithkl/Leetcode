@@ -16,7 +16,7 @@ class Solution:
         
         return result
 
-x = 8 
+x = 9
 print(Solution().mySqrt(x))
 
 

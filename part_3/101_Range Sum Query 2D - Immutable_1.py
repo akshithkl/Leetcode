@@ -1,3 +1,4 @@
+
 class NumMatrix:
 
     def __init__(self, matrix):

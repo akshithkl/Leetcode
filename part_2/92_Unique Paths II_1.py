@@ -2,6 +2,10 @@ class Solution:
     def uniquePathsWithObstacles(self, obstacleGrid):
         m = len(obstacleGrid)
         n = len(obstacleGrid[0])
+        
+        if obstacleGrid[m - 1][n - 1] == 1:
+            return 0
+        
         dp = [0] * n
         dp[n-1] = 1
 

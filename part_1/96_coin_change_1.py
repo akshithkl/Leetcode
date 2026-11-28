@@ -8,13 +8,16 @@ class Solution(object):
                 if a - c >= 0:
                     dp[a] = min(dp[a], 1 + dp[a - c])
         
-        return dp[amount] if dp[amount] != amount + 1 else -1
+        if dp[amount] != amount + 1 :
+            return dp[amount] 
+        else:
+            return -1
 
-# coins = [1,2,5]
-# amount = 11
+coins = [3,2,5]
+amount = 11
 
-coins = [2]
-amount = 3
+# coins = [2]
+# amount = 3
 
 sol = Solution()
 print(sol.coinChange(coins, amount))

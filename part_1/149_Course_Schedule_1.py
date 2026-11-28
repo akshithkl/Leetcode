@@ -1,3 +1,4 @@
+
 class Solution:
     def canFinish(self, numCourses, prerequisites):
         # Map each course to prereq list
@@ -30,17 +31,12 @@ numCourses = 5
 prerequisites = [[0, 1],[0, 2], [1, 3], [1, 4], [3, 4]]
 print(Solution().canFinish(numCourses, prerequisites))
 
-# numCourses = 3
-# prerequisites = [[0, 1], [1,2], [2, 0]]
-# print(Solution().canFinish(numCourses, prerequisites))
-
-
-# Algorithm: Depth-First Search (DFS)
-# Approach: Topological Sort using DFS + cycle detection
-# Technique: Graph traversal, Backtracking
-
-
-# Time Complexity: O(V + E)
-# V = number of courses (vertices)
-# E = number of prerequisites (edges)
-# Space Complexity: O(V + E)
+# | Aspect               | Value                        |
+# | -------------------- | ---------------------------- |
+# | **Problem Type**     | Graph (Directed, Cycle Detection) |
+# | **Array Type**       | 2D array/list for prerequisites |
+# | **Algorithm**        | DFS with Cycle Detection      |
+# | **Approach**         | DFS + Recursion              |
+# | **Technique**        | Set for cycle detection       |
+# | **Time Complexity**  | O(V + E)                     |
+# | **Space Complexity** | O(V) (due to recursion stack and visit set) |

@@ -21,7 +21,10 @@ class Solution:
             
             # 4. Handle overflow BEFORE multiplying
             if num > (2**31 - 1 - digit) // 10:
-                return -2**31 if sign == -1 else 2**31 - 1
+                if sign == -1:
+                    return -2**31  
+                else:
+                    return 2**31 - 1
             
             num = num * 10 + digit
             i += 1

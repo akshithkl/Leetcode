@@ -23,14 +23,17 @@ class Solution:
                 heapq.heappush(maxHeap, q.popleft()[0])
 
         return time
+
+tasks = ["A", "A", "A", "B", "B", "B"]
+n = 2
     
 # tasks = ["A","C","A","B","D","B"]
 # n = 1
 # tasks = ["A","A","A","B","B","B"]
 # n = 2
 
-tasks = ["A", "B"]
-n = 4
+# tasks = ["A", "B"]
+# n = 4
 print(Solution().leastInterval(tasks, n))
 
 

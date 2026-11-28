@@ -24,7 +24,7 @@ class Solution:
         return dfs(0)
 
 # s = "aababaab"
-s = "aaa"
+s = "aab"
 print(Solution().minCut(s))  # Output: 1
 
 # | Aspect               | Value                        |

@@ -7,7 +7,8 @@ class Solution(object):
         def dfs(r, c, i):
             if i == len(word):
                 return True
-            if (r < 0 or c < 0 or r >= rows or c >= cols or word[i] != board[r][c] or (r, c) in path):               
+            if (r < 0 or c < 0 or r >= rows or c >= cols or word[i] != board[r][c] or
+                 (r, c) in path):               
                 return False
             
             path.add((r, c))
@@ -24,12 +25,20 @@ class Solution(object):
                 if dfs(r,c,0):  #Try to find the word starting from position (r, c)
                     return True
         return False
+    
+# board = [["W","A","B","D"],
+#          ["S","A","C","C"],
+#          ["A","D","E","C"]]
+
+# word = "ABDCC"
 
 board = [["W","A","B","D"],
          ["S","A","B","C"],
          ["A","D","E","C"]]
 
 word = "ABCCED"
+
+
 
 sol = Solution()
 print(sol.exist(board, word))
@@ -39,33 +48,10 @@ print(sol.exist(board, word))
 #          ["A","D","D","E"]]
 
 
-
-#         | Type             | Complexity         |
-# | ---------------- | ------------------ |
-# | Time Complexity  | **O(m × n × 4^L)** |
-# | Space Complexity | **O(L)**           |
-
-
-# Time Complexity:
-# Let:
-
-# m = number of rows (rows)
-
-# n = number of columns (cols)
-
-# L = length of the word (len(word))
-
-
-# Space Complexity:
-# Recursion depth = L (the length of the word).
-
-# path set stores up to L positions.
-
-# So, auxiliary space used = O(L).
-
-# If you also consider the input board itself, space used is:
-
-# O(L) (for recursion stack and path set)
-
-
-
+# | Aspect               | Value                         |
+# | -------------------- | ----------------------------- |
+# | **Algorithm**        | Backtracking                  |
+# | **Approach**         | DFS, path tracking            |
+# | **Technique**        | Recursive exploration         |
+# | **Time Complexity**  | `O(M * N * 4^L)`              |
+# | **Space Complexity** | `O(L)`                        |

@@ -7,7 +7,11 @@ class Solution(object):
         window = {}  # window of the s 
 
         for c in t:
-            countT[c] = 1 + countT.get(c, 0)
+            if c in countT:
+                countT[c] += 1
+            else:
+                countT[c] = 1
+
         have = 0             # size of the s
         need = len(countT)   # size of the t
         res = [-1, -1]       # start index and end index of the result window
@@ -18,7 +22,10 @@ class Solution(object):
         for r in range(len(s)):    # r is right pointer  =  s[l] s[l+1] ... s[r]
 
             c = s[r]      
-            window[c] = 1 + window.get(c, 0)
+            if c in window:
+                window[c] += 1
+            else:
+                window[c] = 1
 
             if c in countT and window[c] == countT[c]:
                 have += 1

@@ -23,3 +23,13 @@ class Solution:
 
 result = Solution()
 print(result.trap([0,1,0,2,1,0,1,3,2,1,2,1]))
+
+# | Aspect               | Value                               |
+# | -------------------- | ----------------------------------- |
+# | **Problem Type**     | Two Pointer / Dynamic Programming    |
+# | **Array Type**       | 1D Array (Heights)                    |
+# | **Algorithm**        | Precompute Left and Right Max Arrays  |
+# | **Approach**         | Dynamic Programming + Iteration       |
+# | **Technique**        | Preprocessing + Single Pass Calculation |
+# | **Time Complexity**  | **O(n)**                             |   
+# | **Space Complexity** | **O(n)** (due to left_max and right_max arrays) |

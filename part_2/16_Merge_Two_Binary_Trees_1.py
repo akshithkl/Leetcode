@@ -36,18 +36,34 @@ class Solution:
         if not root1 and not root2:
             return None
 
-        v1 = root1.val if root1 else 0
-        v2 = root2.val if root2 else 0
+        if root1:
+            v1 = root1.val
+        else:
+            v1 = 0
+
+        if root2:
+            v2 = root2.val
+        else:
+            v2 = 0
+
         root = TreeNode(v1 + v2)
 
-        root.left = self.mergeTrees(
-            root1.left if root1 else None,
-            root2.left if root2 else None
-        )
-        root.right = self.mergeTrees(
-            root1.right if root1 else None,
-            root2.right if root2 else None
-        )
+        if root1:
+            left1 = root1.left
+            right1 = root1.right
+        else:
+            left1 = None
+            right1 = None
+
+        if root2:
+            left2 = root2.left
+            right2 = root2.right
+        else:
+            left2 = None
+            right2 = None
+
+        root.left = self.mergeTrees(left1, left2)
+        root.right = self.mergeTrees(right1, right2)
 
         return root
 

@@ -1,57 +1,74 @@
-class Solution(object):
+
+from collections import deque
+
+class Solution:
     def shortestBridge(self, grid):
-
         n = len(grid)
-        visited = [[False for _ in range(n)] for _ in range(n)]
-        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-        queue = []
+        q = deque()
 
-        # Step 1: DFS to find and mark the first island
-        def dfs(x, y):
-            if x < 0 or x >= n or y < 0 or y >= n:
-                return
-            if visited[x][y] or grid[x][y] == 0:
-                return
-            visited[x][y] = True
-            queue.append((x, y))  # collect for BFS
-            for dx, dy in directions:
-                dfs(x + dx, y + dy)
+        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
-        # Step 1: Find first island and mark it
+        # Step 1: Find the first island using DFS
+        def dfs(r, c):
+            if r < 0 or r >= n or c < 0 or c >= n:
+                return
+
+            if grid[r][c] != 1:
+                return
+
+            grid[r][c] = 2
+            q.append((r, c))
+
+            for dr, dc in directions:
+                dfs(r + dr, c + dc)
+
+        # Find any cell belonging to the first island
         found = False
-        for i in range(n):
-            if found:
-                break
-            for j in range(n):
-                if grid[i][j] == 1:
-                    dfs(i, j)
+
+        for r in range(n):
+            for c in range(n):
+                if grid[r][c] == 1:
+                    dfs(r, c)
                     found = True
                     break
+            if found:
+                break
 
-        # Step 2: BFS from the first island to find second island
-        steps = 0
-        while queue:
-            next_queue = []  # manual queue for next level
-            for x, y in queue:
-                for dx, dy in directions:
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < n and 0 <= ny < n and not visited[nx][ny]:
-                        if grid[nx][ny] == 1:
-                            return steps
-                        visited[nx][ny] = True
-                        next_queue.append((nx, ny))
-            queue = next_queue
-            steps += 1
-          
+        # Step 2: BFS from all cells of the first island
+        distance = 0
 
-        return -1  # should never happen
+        while q:
+            for _ in range(len(q)):
+                r, c = q.popleft()
+
+                for dr, dc in directions:
+                    nr = r + dr
+                    nc = c + dc
+
+                    if nr < 0 or nr >= n or nc < 0 or nc >= n:
+                        continue
+
+                    if grid[nr][nc] == 2:
+                        continue
+
+                    if grid[nr][nc] == 1:
+                        return distance
+
+                    grid[nr][nc] = 2
+                    q.append((nr, nc))
+
+            distance += 1
+
+        return -1
 
 
-grid = [[0,1],[1,0]]
 
+# grid = [[0,1],[1,0]]
+# grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]
+grid =  [[0,1,0],[0,0,0],[0,0,1]]
 print(Solution().shortestBridge(grid))
 
-# grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]
+
 
 # output
 

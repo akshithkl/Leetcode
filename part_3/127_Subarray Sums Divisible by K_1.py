@@ -12,7 +12,10 @@ class Solution:
             if remainder in remainder_count:
                 count += remainder_count[remainder]
             
-            remainder_count[remainder] = remainder_count.get(remainder,0) + 1
+            if remainder in remainder_count:
+                remainder_count[remainder] += 1
+            else:
+                remainder_count[remainder] = 1
         
         return count
 

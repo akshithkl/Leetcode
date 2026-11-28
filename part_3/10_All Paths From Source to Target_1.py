@@ -8,9 +8,9 @@ class Solution:
             # If reached the target node
             if node == len(graph) - 1:
                 res.append(list(path))
-            else:
-                for nei in graph[node]:
-                    dfs(nei)
+            # else:
+            for nei in graph[node]:
+                dfs(nei)
             # Backtrack
             path.pop()           
 

@@ -1,5 +1,7 @@
 class Solution(object):
     def rob(self, nums):
+        if len(nums) <= 2:
+            return max(nums)
         
         rob1, rob2 = 0, 0
 

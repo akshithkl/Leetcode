@@ -16,7 +16,7 @@ class Solution:
 
 
 
-s = "123"
+s = "11106"
 print(Solution().numDecodings(s))
 
 

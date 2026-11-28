@@ -13,7 +13,9 @@ class Solution:
             total -= 2 * min(nums)
         
         return total
-
+    
+# nums = [2,-3,-1,5,-4]
+# k = 2
 nums = [4,2,3]
 k = 1
 solution = Solution()

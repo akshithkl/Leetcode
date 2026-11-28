@@ -16,8 +16,10 @@ class Solution(object):
         
         return backtrack(0, 0)
 
-nums = [1,1,1,1,1]
-target = 3
+# nums = [1,1,1,1,1]
+# target = 3
+nums = [1,2,1]
+target = 2
 print(Solution().findTargetSumWays(nums, target))
 
 # | Aspect               | Description                               |

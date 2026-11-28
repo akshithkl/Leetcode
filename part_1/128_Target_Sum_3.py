@@ -1,22 +1,35 @@
-class Solution(object):
-    def findTargetSumWays(self, nums, target):
-        def backtrack(i, total):
-            if i == len(nums):
-                return 1 if total == target else 0
-            
-            # Try adding the current number
-            add = backtrack(i + 1, total + nums[i])
-            # Try subtracting the current number
-            subtract = backtrack(i + 1, total - nums[i])
-            
-            return add + subtract
+class Solution:
+    def findTargetSumWays(self, nums, target: int) -> int:
+        n = len(nums)
+        total = sum(nums)
 
-        return backtrack(0, 0)
+        if abs(target) > total:
+            return 0
 
-# Example usage
+        offset = total
+        dp = [[-1] * (2 * total + 1) for _ in range(n)]
+
+        def solve(i, curr_sum):
+            if i == n:
+                return 1 if curr_sum == target else 0
+
+            index = curr_sum + offset
+
+            if dp[i][index] != -1:
+                return dp[i][index]
+
+            plus = solve(i + 1, curr_sum + nums[i])
+            minus = solve(i + 1, curr_sum - nums[i])
+
+            dp[i][index] = plus + minus
+
+            return dp[i][index]
+
+        return solve(0, 0)
+
 nums = [1, 1, 1, 1, 1]
 target = 3
-print(Solution().findTargetSumWays(nums, target))  # Output: 5
+print(Solution().findTargetSumWays(nums, target))
 
 
 # | Aspect               | Value                       |

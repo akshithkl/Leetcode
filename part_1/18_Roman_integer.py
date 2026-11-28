@@ -22,11 +22,11 @@ class Solution:
     
 a = Solution()
 
-b = a.romanToInt("IX")
-print(b)
+# b = a.romanToInt("IX")
+# print(b)
 
-b = a.romanToInt("LVIII") #  58 (50+5+1+1+1)
-print(b)
+# b = a.romanToInt("LVIII") #  58 (50+5+1+1+1)
+# print(b)
 
 b = a.romanToInt("MCMXCIV")
 print(b)

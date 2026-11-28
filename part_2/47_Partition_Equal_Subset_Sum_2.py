@@ -28,7 +28,8 @@ class Solution:
 
 # Example usage
 
-nums = [1,5,11,5]
+# nums = [1,5,11,5]
+nums = [11,9]
 print(Solution().canPartition(nums))
 
 

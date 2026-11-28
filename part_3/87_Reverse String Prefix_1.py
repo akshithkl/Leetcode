@@ -6,7 +6,7 @@ class Solution:
         return reverse + remaining
     
 s = "abcd"
-k = 2
+k = 3
 sol = Solution()
 print(sol.reversePrefix(s, k))
 

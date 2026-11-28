@@ -19,8 +19,8 @@ class Solution:
 
 # Test
 sol = Solution()
-# print(sol.isHappy(19))   # True
-print(sol.isHappy(2))    # False
+print(sol.isHappy(19))   # True
+# print(sol.isHappy(2))    # False
 
 
 # | Aspect               | Value                  |

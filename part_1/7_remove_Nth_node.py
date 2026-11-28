@@ -21,10 +21,10 @@ def create_linked_list(arr):
 
 # Function to remove the nth node from the end of the list
 def remove_nth_from_end(head, n):
-    root = ListNode(0)
-    root.next = head
-    first = root
-    second = root
+    dummy = ListNode(0)
+    dummy.next = head
+    first = dummy
+    second = dummy
 
     # Move 'first' n+1 steps ahead
     for i in range(n + 1):
@@ -38,7 +38,7 @@ def remove_nth_from_end(head, n):
     # Skip the desired node
     second.next = second.next.next
 
-    return root.next
+    return dummy.next
 
 # Initial linked list and value of n
 head = create_linked_list([1, 2, 3, 4, 5])

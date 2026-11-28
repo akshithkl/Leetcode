@@ -9,7 +9,7 @@ class Solution:
                     LIS[i] = max(LIS[i], 1 + LIS[j])
         return max(LIS)
 
-nums = [1, 2, 4, 3]
+nums = [1, 2, 4, 3, 5]
 print(Solution().lengthOfLIS(nums))
 
 

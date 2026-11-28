@@ -7,7 +7,7 @@ class Solution:
             temp += word         # repeat word more times
         return k
 
-sequence = "ababc"
+sequence = "fababc"
 word = "ab"
 print(Solution().maxRepeating(sequence, word))
 

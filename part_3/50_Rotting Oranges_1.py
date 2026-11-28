@@ -37,7 +37,8 @@ class Solution:
         # Step 3: If fresh remains → impossible
         return minutes if fresh == 0 else -1
 
-grid = [[2,1,1],[1,1,0],[0,1,1]]
+# grid = [[2,1,1],[1,1,0],[0,1,1]]
+grid = [[1,2,1,0,0,1],[1,1,0,0,0,1],[0,1,1,0,0,1],[0,1,1,1,1,1],[0,0,0,1,0,1],[0,0,0,2,1,1]]
 print(Solution().orangesRotting(grid))
 
 # | **Aspect**            | **Value**                                                                |

@@ -12,8 +12,8 @@ class Solution:
             if y in bobSet:
                 return [x, y]
 
-aliceSizes = [1,1]
-bobSizes = [2,2]
+aliceSizes = [1,2]
+bobSizes = [2,3]
 print(Solution().fairCandySwap(aliceSizes, bobSizes))
 # | Item                 | Value                                |
 # | -------------------- | ------------------------------------ |

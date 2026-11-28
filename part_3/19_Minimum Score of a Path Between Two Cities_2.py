@@ -1,39 +1,38 @@
+
+from collections import deque
+
 class Solution:
     def minScore(self, n: int, roads):
-        graph = {}   # normal dictionary
+        graph = {i: [] for i in range(1, n + 1)}
 
-        # Build adjacency list manually
+        # Build undirected graph
         for a, b, dist in roads:
-            if a not in graph:
-                graph[a] = []
-            if b not in graph:
-                graph[b] = []
             graph[a].append((b, dist))
             graph[b].append((a, dist))
 
         visited = set()
+        queue = deque([1])
 
-        def dfs(city):
-            visited.add(city)
-            current_min = float('inf')  # local min for this call
+        min_score = float('inf')
+        visited.add(1)
+
+        while queue:
+            city = queue.popleft()
+
             for nei, dist in graph[city]:
-                current_min = min(current_min, dist)
-                if nei not in visited:
-                    current_min = min(current_min, dfs(nei))
-            return current_min
 
-        return dfs(1)
+                # Update minimum distance
+                min_score = min(min_score, dist)
+
+                if nei not in visited:
+                    visited.add(nei)
+                    queue.append(nei)
+
+        return min_score
+
 
 n = 4
-roads = [[1,2,9],[2,3,6],[2,4,5],[1,4,7]]
-sol = Solution()
-print(sol.minScore(n, roads))
+roads = [[1, 2, 9], [2, 3, 6], [2, 4, 5], [1, 4, 7]]
 
-# | Part                    | Description                                                               |
-# | ----------------------- | ------------------------------------------------------------------------- |
-# | **Algorithm**           | Depth-First Search (DFS)                                                  |
-# | **Technique**           | Graph traversal + Connected component exploration                         |
-# | **Data Structure Used** | Adjacency List (via normal dict), Set for visited nodes                   |
-# | **Goal**                | Find minimum edge distance in the connected component containing city `1` |
-# | **Time Complexity**     | O(V + E)                                                                  |
-# | **Space Complexity**    | O(V + E)                                                                  |
+sol = Solution()
+print(sol.minScore(n, roads))  # 5

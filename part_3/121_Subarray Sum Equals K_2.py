@@ -17,7 +17,7 @@ class Solution:
         return count
 
 
-nums = [1, 2, 3]
+nums = [1, -1, 0, 1, 2, -1, 3]
 k = 3
 solution = Solution()
 print(solution.subarraySum(nums, k))

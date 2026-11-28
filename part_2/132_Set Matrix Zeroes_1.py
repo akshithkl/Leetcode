@@ -35,9 +35,9 @@ class Solution:
                 matrix[r][0] = 0
         
 
-# matrix = [[1,1,1],[1,0,1],[1,1,1]]
+matrix = [[1,1,1],[1,0,1],[1,1,1]]
 
-matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+# matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
 Solution().setZeroes(matrix)
 print(matrix)
         
@@ -48,3 +48,4 @@ print(matrix)
 # | **Time Complexity**    | **O(m × n)** (visit each cell at most twice)               |
 # | **Space Complexity**   | **O(1)** (constant space, aside from input matrix)         |
 # | **Key Idea**           | Use first row & col as markers to avoid extra memory       |
+

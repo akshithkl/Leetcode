@@ -22,6 +22,7 @@ class Solution:
 
             visited.add(src)
 
+
             for nei, weight in graph[src]:
                 if nei not in visited:
                     result = dfs(nei, dst, visited, product * weight)

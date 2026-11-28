@@ -30,7 +30,8 @@ class Solution:
         else:
             return res
 
-nums = [1, 2, 2, 3, 3, 3]
+# nums = [1, 2, 2, 3, 3, 3]
+nums = [1,1,2,2,3,4]
 sol = Solution()
 print(sol.minDistinctFreqPair(nums))  # Output: [1, 2]
 

@@ -1,9 +1,5 @@
 class Solution(object):
     def removePalindromeSub(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
         def is_palindrome(s):
             left = 0
             right = len(s) - 1

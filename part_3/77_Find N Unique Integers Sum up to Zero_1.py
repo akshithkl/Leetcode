@@ -11,7 +11,7 @@ class Solution:
         return res
 
 n = 5
-a = Solution()
+a = Solution() 
 print(a.sumZero(n))
 
 # | Aspect               | Value                                   |

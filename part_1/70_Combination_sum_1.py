@@ -2,7 +2,9 @@
 class Solution(object):
     def combinationSum(self, candidates, target):
         res = []
-        def dfs(i, cur, total):
+        cur = []
+
+        def dfs(i,total):
             if total == target:
                 # res.append(list(cur))
                 res.append(cur[:])
@@ -12,11 +14,12 @@ class Solution(object):
                 return
 
             cur.append(candidates[i])
-            dfs(i, cur, total + candidates[i])
+            dfs(i, total + candidates[i])
+            
             cur.pop()
-            dfs(i+1, cur, total)
+            dfs(i+1, total)
            
-        dfs(0, [],0)
+        dfs(0,0)
         return res
 candidates = [2,3,6,7]
 target = 7

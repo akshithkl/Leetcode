@@ -17,5 +17,11 @@ class Solution:
 s = "Hello, my name is John"
 print(Solution().countSegments(s))
 
-# Time: O(n)
-# Space: O(1)
+
+# Category	Classification
+# Main pattern	String Traversal
+# Technique	State Tracking
+# Approach	Single Pass
+# Algorithm	Finite State Machine (FSM)
+# Time Complexity	O(n)
+# Space Complexity	O(1)

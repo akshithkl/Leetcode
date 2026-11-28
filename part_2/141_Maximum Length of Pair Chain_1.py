@@ -15,7 +15,8 @@ class Solution:
         # Step 4: Answer is the max in dp
         return max(dp)
 
-pairs = [[1,2],[2,3],[3,4]]
+# pairs = [[1,2],[2,3],[3,4]]
+pairs = [[1, 2], [7, 8], [4, 5]]
 print(Solution().findLongestChain(pairs))  # Output: 2
 
 # | **Aspect**             | **Details**                                                                       |
